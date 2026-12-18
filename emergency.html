@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Report an injured, sick, lost or mistreated CvSU campus animal and find who to contact.">
+  <link rel="icon" type="image/png" href="iskolar_logo.png">
+  <title>Collar for Help | Is-COLLAR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="has-bg">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="iskolar_logo.png" alt="Is-COLLAR logo">
+      <span>Is-COLLAR<small>CvSU Animal Gallery</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="directory.html">Directory</a>
+      <a class="active" aria-current="page" href="emergency.html">Emergency</a>
+      <a href="organizations.html">Organizations</a>
+    </nav>
+    <button class="theme-btn" id="themeToggle" type="button">🌙 Dark</button>
+  </header>
+
+  <main>
+    <div class="page-banner">
+      <h1>☎ Collar for Help!</h1>
+      <p>Is a campus animal hurt, sick, lost, or being mistreated? Contact the responders below, then fill out the report form so there is a record of what happened.</p>
+    </div>
+
+    <section>
+      <h2 class="section-title">ANIMAL CARES: WHO TO CONTACT?</h2>
+      <div class="table-wrap">
+        <table>
+          <caption hidden>Emergency contacts</caption>
+          <thead><tr><th>Office / Group</th><th>Role</th><th>Contact</th></tr></thead>
+          <tbody>
+            <tr><td>Central Student Government (CSG)</td><td>Student Council</td><td><a href="tel:09758335178">0975 833 5178</a></td></tr>
+            <tr><td>Kabsuhenyo Cares</td><td>Animal Welfare Response Team</td><td><a href="tel:09971730668">0997 173 0668</a></td></tr>
+            <tr><td>Campus Infirmary</td><td>Medical Care</td><td><a href="tel:09636619777">0963 661 9777</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Report a concern</h2>
+      <form class="form-card" id="reportForm" novalidate>
+        <div class="field">
+          <label for="name">Your name here</label>
+          <input type="text" id="name" name="name" autocomplete="name">
+          <p class="error" id="nameError"></p>
+        </div>
+        <div class="field">
+          <label for="contact">Email or mobile number</label>
+          <input type="text" id="contact" name="contact" placeholder="09XXXXXXXXX or you@email.com">
+          <p class="error" id="contactError"></p>
+        </div>
+        <div class="field">
+          <label for="animal">Which animal?</label>
+          <select id="animal" name="animal">
+            <option value="">-- Choose --</option>
+            <option>Adobo</option>
+            <option>Alex (CED)</option>
+            <option>Alex (Star Farm)</option>
+            <option>Badiday</option>
+            <option>Balbie</option>
+            <option>Balbon</option>
+            <option>Batik</option>
+            <option>Batman (Chichi)</option>
+            <option>Blackie</option>
+            <option>Bobbie</option>
+            <option>Bonbon (Gon)</option>
+            <option>Bonchon</option>
+            <option>Brix</option>
+            <option>Brownie Itso</option>
+            <option>Brownie Village</option>
+            <option>Brox</option>
+            <option>Ced Puppy</option>
+            <option>Ceddie</option>
+            <option>Celine</option>
+            <option>Chin-Chin</option>
+            <option>Chocnut</option>
+            <option>Choco</option>
+            <option>Chuchay</option>
+            <option>Cloud</option>
+            <option>Connie</option>
+            <option>Cream</option>
+            <option>Dione</option>
+            <option>Dottie</option>
+            <option>Emman</option>
+            <option>Etsy</option>
+            <option>Gabbie</option>
+            <option>Happy</option>
+            <option>Jazz</option>
+            <option>Jumong</option>
+            <option>Junior</option>
+            <option>Kano</option>
+            <option>Kiba</option>
+            <option>Kiling</option>
+            <option>Koi</option>
+            <option>Kremstick</option>
+            <option>Kulit</option>
+            <option>Labang</option>
+            <option>Magna</option>
+            <option>Mama Cat</option>
+            <option>Mapa</option>
+            <option>Miming</option>
+            <option>Mingkay</option>
+            <option>Monmon (T-Bone)</option>
+            <option>Moon</option>
+            <option>Nami</option>
+            <option>Nick</option>
+            <option>No Name Yet (Ced)</option>
+            <option>Olput</option>
+            <option>Oreo</option>
+            <option>Otap</option>
+            <option>Panda</option>
+            <option>Panutsa</option>
+            <option>Parpar (Luffy)</option>
+            <option>Piwi</option>
+            <option>Ponkan</option>
+            <option>Puppy</option>
+            <option>Raprap</option>
+            <option>Reese</option>
+            <option>Renji</option>
+            <option>Rice</option>
+            <option>Ricky</option>
+            <option>Robbie</option>
+            <option>Roro</option>
+            <option>Sammy</option>
+            <option>Shy</option>
+            <option>Siopao</option>
+            <option>Sisi</option>
+            <option>Skye</option>
+            <option>Snoop</option>
+            <option>Sun</option>
+            <option>Tagpi</option>
+            <option>Taho</option>
+            <option>Tiger</option>
+            <option>Tiger (Ced)</option>
+            <option>Tiger (Ncrdec)</option>
+            <option>Tiger Village</option>
+            <option>Tiny</option>
+            <option>Tisoy</option>
+            <option>Tora</option>
+            <option>Towa</option>
+            <option>Uno</option>
+            <option>Wardog</option>
+            <option>Whitie</option>
+            <option>Yada</option>
+            <option>Yapper</option>
+            <option>Zorro</option>
+            <option>Unknown / not listed</option>
+          </select>
+          <p class="error" id="animalError"></p>
+        </div>
+        <div class="field">
+          <label for="concern">Type of concern</label>
+          <select id="concern" name="concern">
+            <option value="">-- Choose --</option>
+            <option>Injured</option>
+            <option>Sick</option>
+            <option>Abuse / cruelty</option>
+            <option>Lost or trapped</option>
+            <option>Needs food or water</option>
+          </select>
+          <p class="error" id="concernError"></p>
+        </div>
+        <div class="field">
+          <label for="place">Where is the animal now?</label>
+          <input type="text" id="place" name="place" placeholder="e.g. near the library">
+          <p class="error" id="placeError"></p>
+        </div>
+        <div class="field">
+          <label for="details">What happened?</label>
+          <textarea id="details" name="details" rows="4"></textarea>
+          <p class="error" id="detailsError"></p>
+        </div>
+        <button class="btn" type="submit">Save Report</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </section>
+
+    <section id="savedReports">
+      <h2 class="section-title">My saved reports</h2>
+      <div class="table-wrap">
+        <table>
+          <caption hidden>Reports saved on this device</caption>
+          <thead><tr><th class="check-col"><input type="checkbox" id="selectAllReports" aria-label="Select all reports"></th><th>Date</th><th>Animal</th><th>Concern</th><th>Location</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="historyEmpty">No reports saved yet.</p>
+      <p class="note">Tick the box beside a report to delete only that one. Reports are remembered in this browser only (localStorage). They are not sent to anyone, so always contact the responders above too.</p>
+      <p class="form-msg" id="historyMsg" role="status"></p>
+      <div class="section-cta">
+        <button class="btn" type="button" id="deleteSelected" disabled>Delete selected</button>
+        <button class="btn btn-outline" type="button" id="clearHistory">Clear all</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col footer-brand">
+        <a class="brand" href="index.html">
+          <img src="iskolar_logo.png" alt="Is-COLLAR logo">
+          <span>Is-COLLAR<small>CvSU Animal Gallery</small></span>
+        </a>
+        <p class="footer-copy">Cavite State University, Indang, Cavite</p>
+      </div>
+
+      <div class="footer-col footer-tagline">
+        <p><em>Being an Iskolar isn't just about having a brilliant mind, but also a caring heart.</em></p>
+      </div>
+
+      <nav class="footer-col footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="directory.html">Directory</a>
+        <a href="emergency.html">Emergency</a>
+        <a href="organizations.html">Organizations</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

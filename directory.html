@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet every recognized CvSU campus animal: search by name or tambay location and save your favorites.">
+  <link rel="icon" type="image/png" href="iskolar_logo.png">
+  <title>Animal Directory | Is-COLLAR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="has-bg">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="iskolar_logo.png" alt="Is-COLLAR logo">
+      <span>Is-COLLAR<small>CvSU Animal Gallery</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a class="active" aria-current="page" href="directory.html">Directory</a>
+      <a href="emergency.html">Emergency</a>
+      <a href="organizations.html">Organizations</a>
+    </nav>
+    <button class="theme-btn" id="themeToggle" type="button">🌙 Dark</button>
+  </header>
+
+  <main>
+    <div class="page-banner">
+      <h1>🐾 Animal Directory</h1>
+      <p>Every recognized campus animal, with their name, care status, and tambay location. Tap the heart to save your favorites; they stay saved even after you refresh.</p>
+    </div>
+
+    <section>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search name or location..." aria-label="Search animals">
+        <select id="typeFilter" aria-label="Filter by type">
+          <option value="all">All animals</option>
+          <option value="dog">Dogs</option>
+          <option value="cat">Cats</option>
+        </select>
+        <select id="locationFilter" aria-label="Filter by tambay location">
+          <option value="all">All tambay locations</option>
+          <option value="CED">CED</option>
+          <option value="NCRDEC">NCRDEC</option>
+          <option value="VILLAGE">VILLAGE</option>
+          <option value="GATE 1">GATE 1</option>
+          <option value="GATE 2">GATE 2</option>
+          <option value="SALUYSOY">SALUYSOY</option>
+          <option value="U MALL / UMALL">U MALL / UMALL</option>
+          <option value="CVMBS">CVMBS</option>
+          <option value="CAS">CAS</option>
+          <option value="STAR FARM">STAR FARM</option>
+          <option value="ANYWHERE">ANYWHERE</option>
+          <option value="OTHER">Other campus spots</option>
+        </select>
+        <label class="check"><input type="checkbox" id="favOnly"> Favorites only</label>
+        <span class="count" id="count"></span>
+      </div>
+
+      <!-- ================= SEPARATED BY SPECIES (DOGS & CATS) ================= -->
+      <div class="species-group" id="dogsGroup">
+        <div class="section-head">
+          <h2 class="section-title">🐶 Dogs</h2>
+        </div>
+        <ul class="animal-grid" id="dogsGrid">
+          <li class="animal" data-id="adobo" data-type="dog" data-loc="CED" data-search="adobo dog female elusive kapon dewormed dhppi anti rabies done ced">
+            <img src="adobo.jpg" alt="Adobo the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>ADOBO</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 CED</p></div>
+            <button class="fav-btn" type="button" data-id="adobo">♡</button>
+          </li>
+          <li class="animal" data-id="alex-star-farm" data-type="dog" data-loc="STAR FARM" data-search="alex dog female elusive rabies done star farm">
+            <img src="alex-star-farm.jpg" alt="Alex the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>ALEX</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 STAR FARM</p></div>
+            <button class="fav-btn" type="button" data-id="alex-star-farm">♡</button>
+          </li>
+          <li class="animal" data-id="brix" data-type="dog" data-loc="ANYWHERE" data-search="brix dog male elusive anywhere">
+            <img src="brix.jpg" alt="Brix the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BRIX</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="brix">♡</button>
+          </li>
+          <li class="animal" data-id="brox" data-type="dog" data-loc="ANYWHERE" data-search="brox dog female elusive dewormed rabies done anywhere">
+            <img src="brox.jpg" alt="Brox the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BROX</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="brox">♡</button>
+          </li>
+          <li class="animal" data-id="tiny" data-type="dog" data-loc="ANYWHERE" data-search="tiny dog female elusive anywhere">
+            <img src="tiny.jpg" alt="Tiny the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>TINY</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="tiny">♡</button>
+          </li>
+          <li class="animal" data-id="badiday" data-type="dog" data-loc="ANYWHERE" data-search="badiday dog female elusive dewormed anywhere">
+            <img src="badiday.jpg" alt="Badiday the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BADIDAY</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="badiday">♡</button>
+          </li>
+          <li class="animal" data-id="balbie" data-type="dog" data-loc="VILLAGE" data-search="balbie dog female friendly kapon rabies done village">
+            <img src="balbie.jpg" alt="Balbie the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BALBIE</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 VILLAGE</p></div>
+            <button class="fav-btn" type="button" data-id="balbie">♡</button>
+          </li>
+          <li class="animal" data-id="balbon" data-type="dog" data-loc="ANYWHERE" data-search="balbon dog female friendly dewormed rabies done anywhere">
+            <img src="balbon.jpg" alt="Balbon the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BALBON</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="balbon">♡</button>
+          </li>
+          <li class="animal" data-id="batik" data-type="dog" data-loc="ANYWHERE" data-search="batik dog male friendly dewormed anywhere">
+            <img src="batik.jpg" alt="Batik the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BATIK</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="batik">♡</button>
+          </li>
+          <li class="animal" data-id="batman-chichi" data-type="dog" data-loc="ANYWHERE" data-search="batman chichi dog male friendly dewormed rabies done anywhere">
+            <img src="batman-chichi.jpg" alt="Batman (Chichi) the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BATMAN (CHICHI)</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="batman-chichi">♡</button>
+          </li>
+          <li class="animal" data-id="blackie" data-type="dog" data-loc="ANYWHERE" data-search="blackie dog male friendly kapon dewormed dhppi rabies done anywhere">
+            <img src="blackie.jpg" alt="Blackie the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BLACKIE</h3><p>Dog · Male</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="blackie">♡</button>
+          </li>
+          <li class="animal" data-id="bonbon-gon" data-type="dog" data-loc="OTHER" data-search="bonbon gon dog male elusive dewormed dhppi rabies done research center">
+            <img src="bonbon-gon.jpg" alt="Bonbon (Gon) the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BONBON (GON)</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 RESEARCH CENTER</p></div>
+            <button class="fav-btn" type="button" data-id="bonbon-gon">♡</button>
+          </li>
+          <li class="animal" data-id="bonchon" data-type="dog" data-loc="ANYWHERE" data-search="bonchon dog male friendly kapon dewormed dhppi rabies done anywhere village">
+            <img src="bonchon.jpg" alt="Bonchon the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BONCHON</h3><p>Dog · Male</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE / VILLAGE</p></div>
+            <button class="fav-btn" type="button" data-id="bonchon">♡</button>
+          </li>
+          <li class="animal" data-id="brownie-itso" data-type="dog" data-loc="ANYWHERE" data-search="brownie itso dog male friendly dewormed anywhere">
+            <img src="brownie-itso.jpg" alt="Brownie Itso the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BROWNIE ITSO</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="brownie-itso">♡</button>
+          </li>
+          <li class="animal" data-id="brownie-village" data-type="dog" data-loc="VILLAGE" data-search="brownie village dog female elusive kapon dhppi rabies done village">
+            <img src="brownie-village.jpg" alt="Brownie Village the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BROWNIE VILLAGE</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 VILLAGE</p></div>
+            <button class="fav-btn" type="button" data-id="brownie-village">♡</button>
+          </li>
+          <li class="animal" data-id="bobbie" data-type="dog" data-loc="CED" data-search="bobbie dog female friendly dewormed ced">
+            <img src="bobbie.jpg" alt="Bobbie the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>BOBBIE</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 CED</p></div>
+            <button class="fav-btn" type="button" data-id="bobbie">♡</button>
+          </li>
+          <li class="animal" data-id="alex-ced" data-type="dog" data-loc="CED" data-search="alex dog female friendly dewormed ced">
+            <img src="alex-ced.jpg" alt="Alex (CED) the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>ALEX</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 CED</p></div>
+            <button class="fav-btn" type="button" data-id="alex-ced">♡</button>
+          </li>
+          <li class="animal" data-id="gabbie" data-type="dog" data-loc="CED" data-search="gabbie dog female friendly dewormed ced">
+            <img src="gabbie.jpg" alt="Gabbie the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>GABBIE</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 CED</p></div>
+            <button class="fav-btn" type="button" data-id="gabbie">♡</button>
+          </li>
+          <li class="animal" data-id="celine" data-type="dog" data-loc="ANYWHERE" data-search="celine dog female friendly kapon dewormed rabies done anywhere">
+            <img src="celine.jpg" alt="Celine the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>CELINE</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="celine">♡</button>
+          </li>
+          <li class="animal" data-id="chin-chin" data-type="dog" data-loc="CED" data-search="chin-chin dog female friendly kapon dhppi rabies done ced">
+            <img src="chin-chin.jpg" alt="Chin-Chin the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>CHIN-CHIN</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 CED</p></div>
+            <button class="fav-btn" type="button" data-id="chin-chin">♡</button>
+          </li>
+          <li class="animal" data-id="chocnut" data-type="dog" data-loc="OTHER" data-search="chocnut dog unknown elusive admin">
+            <img src="chocnut.jpg" alt="Chocnut the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>CHOCNUT</h3><p>Dog · Unknown Gender</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ADMIN</p></div>
+            <button class="fav-btn" type="button" data-id="chocnut">♡</button>
+          </li>
+          <li class="animal" data-id="choco" data-type="dog" data-loc="U MALL / UMALL" data-search="choco dog female elusive kapon dhppi rabies done umall">
+            <img src="choco.jpg" alt="Choco the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>CHOCO</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 UMALL</p></div>
+            <button class="fav-btn" type="button" data-id="choco">♡</button>
+          </li>
+          <li class="animal" data-id="chuchay" data-type="dog" data-loc="NCRDEC" data-search="chuchay dog unknown friendly dhppi ncrdec">
+            <img src="chuchay.jpg" alt="Chuchay the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>CHUCHAY</h3><p>Dog · Unknown Gender</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 NCRDEC</p></div>
+            <button class="fav-btn" type="button" data-id="chuchay">♡</button>
+          </li>
+          <li class="animal" data-id="connor" data-type="dog" data-loc="ANYWHERE" data-search="connor connie dog female elusive anywhere">
+            <img src="connor.jpg" alt="Connie the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>CONNIE</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="connor">♡</button>
+          </li>
+          <li class="animal" data-id="cream" data-type="dog" data-loc="ANYWHERE" data-search="cream dog male elusive anywhere">
+            <img src="cream.jpg" alt="Cream the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>CREAM</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="cream">♡</button>
+          </li>
+          <li class="animal" data-id="dione" data-type="dog" data-loc="ANYWHERE" data-search="dione dog male elusive anywhere">
+            <img src="dione.jpg" alt="Dione the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>DIONE</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="dione">♡</button>
+          </li>
+          <li class="animal" data-id="dottie" data-type="dog" data-loc="VILLAGE" data-search="dottie dog female friendly kapon dhppi rabies done village">
+            <img src="dottie.jpg" alt="Dottie the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>DOTTIE</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 VILLAGE</p></div>
+            <button class="fav-btn" type="button" data-id="dottie">♡</button>
+          </li>
+          <li class="animal" data-id="happy" data-type="dog" data-loc="SALUYSOY" data-search="happy dog male elusive saluysoy">
+            <img src="happy.jpg" alt="Happy the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>HAPPY</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 SALUYSOY</p></div>
+            <button class="fav-btn" type="button" data-id="happy">♡</button>
+          </li>
+          <li class="animal" data-id="jumong" data-type="dog" data-loc="STAR FARM" data-search="jumong dog unknown star farm">
+            <img src="jumong.jpg" alt="Jumong the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>JUMONG</h3><p>Dog · Unknown Gender</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 STAR FARM</p></div>
+            <button class="fav-btn" type="button" data-id="jumong">♡</button>
+          </li>
+          <li class="animal" data-id="kano" data-type="dog" data-loc="CAS" data-search="kano dog male friendly kapon dhppi rabies done cas">
+            <img src="kano.jpg" alt="Kano the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>KANO</h3><p>Dog · Male</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 CAS</p></div>
+            <button class="fav-btn" type="button" data-id="kano">♡</button>
+          </li>
+          <li class="animal" data-id="kiba" data-type="dog" data-loc="SALUYSOY" data-search="kiba dog male friendly kapon dhppi rabies done saluysoy">
+            <img src="kiba.jpg" alt="Kiba the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>KIBA</h3><p>Dog · Male</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 SALUYSOY</p></div>
+            <button class="fav-btn" type="button" data-id="kiba">♡</button>
+          </li>
+          <li class="animal" data-id="kiling" data-type="dog" data-loc="GATE 1" data-search="kiling dog female friendly kapon dewormed dhppi rabies done gate 1">
+            <img src="kiling.jpg" alt="Kiling the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>KILING</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 GATE 1</p></div>
+            <button class="fav-btn" type="button" data-id="kiling">♡</button>
+          </li>
+          <li class="animal" data-id="kremstick" data-type="dog" data-loc="GATE 1" data-search="kremstick dog female elusive kapon dhppi rabies done gate 1">
+            <img src="kremstick.jpg" alt="Kremstick the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>KREMSTICK</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 GATE 1</p></div>
+            <button class="fav-btn" type="button" data-id="kremstick">♡</button>
+          </li>
+          <li class="animal" data-id="kulit" data-type="dog" data-loc="VILLAGE" data-search="kulit dog unknown friendly dhppi rabies done village">
+            <img src="kulit.jpg" alt="Kulit the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>KULIT</h3><p>Dog · Unknown Gender</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 VILLAGE</p></div>
+            <button class="fav-btn" type="button" data-id="kulit">♡</button>
+          </li>
+          <li class="animal" data-id="labang" data-type="dog" data-loc="NCRDEC" data-search="labang dog female friendly kapon dewormed dhppi rabies done ncrdec">
+            <img src="labang.jpg" alt="Labang the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>LABANG</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 NCRDEC</p></div>
+            <button class="fav-btn" type="button" data-id="labang">♡</button>
+          </li>
+          <li class="animal" data-id="magna" data-type="dog" data-loc="OTHER" data-search="magna dog male elusive infirmary">
+            <img src="magna.jpg" alt="Magna the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>MAGNA</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 INFIRMARY</p></div>
+            <button class="fav-btn" type="button" data-id="magna">♡</button>
+          </li>
+          <li class="animal" data-id="monmon-t-bone" data-type="dog" data-loc="ANYWHERE" data-search="monmon t-bone dog male friendly kapon dewormed anywhere">
+            <img src="monmon-t-bone.jpg" alt="Monmon (T-Bone) the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>MONMON (T-BONE)</h3><p>Dog · Male</p><p>Kapon: Yes</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="monmon-t-bone">♡</button>
+          </li>
+          <li class="animal" data-id="nick" data-type="dog" data-loc="ANYWHERE" data-search="nick dog male friendly kapon dhppi rabies done anywhere">
+            <img src="nick.jpg" alt="Nick the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>NICK</h3><p>Dog · Male</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="nick">♡</button>
+          </li>
+          <li class="animal" data-id="no-name-yet-ced" data-type="dog" data-loc="ANYWHERE" data-search="no name yet ced dog unknown dewormed anywhere">
+            <img src="no-name-yet-ced.jpg" alt="No Name Yet (CED) the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>NO NAME YET (CED)</h3><p>Dog · Unknown Gender</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="no-name-yet-ced">♡</button>
+          </li>
+          <li class="animal" data-id="otap" data-type="dog" data-loc="SALUYSOY" data-search="otap dog female elusive dewormed saluysoy">
+            <img src="otap.jpg" alt="Otap the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>OTAP</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 SALUYSOY</p></div>
+            <button class="fav-btn" type="button" data-id="otap">♡</button>
+          </li>
+          <li class="animal" data-id="panutsa" data-type="dog" data-loc="OTHER" data-search="panutsa dog male friendly kapon dewormed dhppi rabies done con">
+            <img src="panutsa.jpg" alt="Panutsa the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>PANUTSA</h3><p>Dog · Male</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 CON</p></div>
+            <button class="fav-btn" type="button" data-id="panutsa">♡</button>
+          </li>
+          <li class="animal" data-id="parpar-luffy" data-type="dog" data-loc="GATE 1" data-search="parpar luffy dog male elusive gate 1 saka">
+            <img src="parpar-luffy.jpg" alt="Parpar (Luffy) the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>PARPAR (LUFFY)</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 GATE 1 / SAKA</p></div>
+            <button class="fav-btn" type="button" data-id="parpar-luffy">♡</button>
+          </li>
+          <li class="animal" data-id="piwi" data-type="dog" data-loc="CED" data-search="piwi dog male elusive kapon dewormed dhppi rabies done ced">
+            <img src="piwi.jpg" alt="Piwi the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>PIWI</h3><p>Dog · Male</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 CED</p></div>
+            <button class="fav-btn" type="button" data-id="piwi">♡</button>
+          </li>
+          <li class="animal" data-id="junior" data-type="dog" data-loc="CED" data-search="junior dog unknown elusive ced">
+            <img src="junior.jpg" alt="Junior the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>JUNIOR</h3><p>Dog · Unknown Gender</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 CED</p></div>
+            <button class="fav-btn" type="button" data-id="junior">♡</button>
+          </li>
+          <li class="animal" data-id="tiger-ncrdec" data-type="dog" data-loc="NCRDEC" data-search="tiger dog unknown friendly kapon dewormed rabies done ncrdec">
+            <img src="tiger-ncrdec.jpg" alt="Tiger (NCRDEC) the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>TIGER</h3><p>Dog · Unknown Gender</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 NCRDEC</p></div>
+            <button class="fav-btn" type="button" data-id="tiger-ncrdec">♡</button>
+          </li>
+          <li class="animal" data-id="panda" data-type="dog" data-loc="NCRDEC" data-search="panda dog unknown dewormed rabies done ncrdec">
+            <img src="panda.jpg" alt="Panda the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>PANDA</h3><p>Dog · Unknown Gender</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 NCRDEC</p></div>
+            <button class="fav-btn" type="button" data-id="panda">♡</button>
+          </li>
+          <li class="animal" data-id="raprap" data-type="dog" data-loc="ANYWHERE" data-search="raprap dog male friendly kapon dhppi rabies done anywhere">
+            <img src="raprap.jpg" alt="Raprap the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>RAPRAP</h3><p>Dog · Male</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="raprap">♡</button>
+          </li>
+          <li class="animal" data-id="reese" data-type="dog" data-loc="GATE 1" data-search="reese dog female friendly kapon dewormed dhppi rabies done gate 1">
+            <img src="reese.jpg" alt="Reese the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>REESE</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 GATE 1</p></div>
+            <button class="fav-btn" type="button" data-id="reese">♡</button>
+          </li>
+          <li class="animal" data-id="rice" data-type="dog" data-loc="CED" data-search="rice dog female elusive dewormed ced">
+            <img src="rice.jpg" alt="Rice the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>RICE</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 CED</p></div>
+            <button class="fav-btn" type="button" data-id="rice">♡</button>
+          </li>
+          <li class="animal" data-id="ricky" data-type="dog" data-loc="CVMBS" data-search="ricky dog male elusive rabies done cvmbs">
+            <img src="ricky.jpg" alt="Ricky the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>RICKY</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 CVMBS</p></div>
+            <button class="fav-btn" type="button" data-id="ricky">♡</button>
+          </li>
+          <li class="animal" data-id="roro" data-type="dog" data-loc="GATE 1" data-search="roro dog male friendly gate 1">
+            <img src="roro.jpg" alt="Roro the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>RORO</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 GATE 1</p></div>
+            <button class="fav-btn" type="button" data-id="roro">♡</button>
+          </li>
+          <li class="animal" data-id="sammy" data-type="dog" data-loc="OTHER" data-search="sammy dog female elusive ceit">
+            <img src="sammy.jpg" alt="Sammy the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>SAMMY</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 CEIT</p></div>
+            <button class="fav-btn" type="button" data-id="sammy">♡</button>
+          </li>
+          <li class="animal" data-id="shy" data-type="dog" data-loc="CED" data-search="shy dog female elusive kapon rabies done ced pps">
+            <img src="shy.jpg" alt="Shy the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>SHY</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 CED / PPS</p></div>
+            <button class="fav-btn" type="button" data-id="shy">♡</button>
+          </li>
+          <li class="animal" data-id="siopao" data-type="dog" data-loc="ANYWHERE" data-search="siopao dog female friendly kapon dhppi rabies done anywhere">
+            <img src="siopao.jpg" alt="Siopao the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>SIOPAO</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="siopao">♡</button>
+          </li>
+          <li class="animal" data-id="sisi" data-type="dog" data-loc="CAS" data-search="sisi dog female elusive cas">
+            <img src="sisi.jpg" alt="Sisi the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>SISI</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 CAS</p></div>
+            <button class="fav-btn" type="button" data-id="sisi">♡</button>
+          </li>
+          <li class="animal" data-id="snoop" data-type="dog" data-loc="NCRDEC" data-search="snoop dog male elusive kapon dhppi ncrdec">
+            <img src="snoop.jpg" alt="Snoop the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>SNOOP</h3><p>Dog · Male</p><p>Kapon: Yes</p><p>Rabies: No</p><p class="location">📍 NCRDEC</p></div>
+            <button class="fav-btn" type="button" data-id="snoop">♡</button>
+          </li>
+          <li class="animal" data-id="tiger-ced" data-type="dog" data-loc="CED" data-search="tiger ced dog male elusive dewormed rabies done ced">
+            <img src="tiger-ced.jpg" alt="Tiger (CED) the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>TIGER (CED)</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 CED</p></div>
+            <button class="fav-btn" type="button" data-id="tiger-ced">♡</button>
+          </li>
+          <li class="animal" data-id="tiger-ncrdec-female" data-type="dog" data-loc="NCRDEC" data-search="tiger ncrdec dog female elusive dewormed ncrdec">
+            <img src="tiger-ncrdec-female.jpg" alt="Tiger (NCRDEC) the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>TIGER (NCRDEC)</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 NCRDEC</p></div>
+            <button class="fav-btn" type="button" data-id="tiger-ncrdec-female">♡</button>
+          </li>
+          <li class="animal" data-id="tiger-village" data-type="dog" data-loc="VILLAGE" data-search="tiger village dog female elusive village">
+            <img src="tiger-village.jpg" alt="Tiger Village the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>TIGER VILLAGE</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 VILLAGE</p></div>
+            <button class="fav-btn" type="button" data-id="tiger-village">♡</button>
+          </li>
+          <li class="animal" data-id="tisoy" data-type="dog" data-loc="ANYWHERE" data-search="tisoy dog male friendly anywhere">
+            <img src="tisoy.jpg" alt="Tisoy the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>TISOY</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="tisoy">♡</button>
+          </li>
+          <li class="animal" data-id="tora" data-type="dog" data-loc="ANYWHERE" data-search="tora dog female friendly kapon dewormed rabies done anywhere">
+            <img src="tora.jpg" alt="Tora the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>TORA</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="tora">♡</button>
+          </li>
+          <li class="animal" data-id="towa" data-type="dog" data-loc="OTHER" data-search="towa dog female elusive dhppi rabies done cafenr">
+            <img src="towa.jpg" alt="Towa the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>TOWA</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 CAFENR</p></div>
+            <button class="fav-btn" type="button" data-id="towa">♡</button>
+          </li>
+          <li class="animal" data-id="emman" data-type="dog" data-loc="ANYWHERE" data-search="emman dog female elusive anywhere">
+            <img src="emman.jpg" alt="Emman the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>EMMAN</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="emman">♡</button>
+          </li>
+          <li class="animal" data-id="nami" data-type="dog" data-loc="CVMBS" data-search="nami dog female elusive dewormed cvmbs">
+            <img src="nami.jpg" alt="Nami the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>NAMI</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 CVMBS</p></div>
+            <button class="fav-btn" type="button" data-id="nami">♡</button>
+          </li>
+          <li class="animal" data-id="puppy" data-type="dog" data-loc="ANYWHERE" data-search="puppy dog unknown elusive anywhere">
+            <img src="puppy.jpg" alt="Puppy the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>PUPPY</h3><p>Dog · Unknown Gender</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="puppy">♡</button>
+          </li>
+          <li class="animal" data-id="mapa" data-type="dog" data-loc="CVMBS" data-search="mapa dog male elusive cvmbs">
+            <img src="mapa.jpg" alt="Mapa the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>MAPA</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 CVMBS</p></div>
+            <button class="fav-btn" type="button" data-id="mapa">♡</button>
+          </li>
+          <li class="animal" data-id="tagpi" data-type="dog" data-loc="ANYWHERE" data-search="tagpi dog unknown rabies done anywhere">
+            <img src="tagpi.jpg" alt="Tagpi the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>TAGPI</h3><p>Dog · Unknown Gender</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="tagpi">♡</button>
+          </li>
+          <li class="animal" data-id="uno" data-type="dog" data-loc="NCRDEC" data-search="uno dog male elusive dewormed rabies done ncrdec">
+            <img src="uno.jpg" alt="Uno the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>UNO</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 NCRDEC</p></div>
+            <button class="fav-btn" type="button" data-id="uno">♡</button>
+          </li>
+          <li class="animal" data-id="wardog" data-type="dog" data-loc="ANYWHERE" data-search="wardog dog male friendly kapon dhppi rabies done anywhere">
+            <img src="wardog.jpg" alt="Wardog the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>WARDOG</h3><p>Dog · Male</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="wardog">♡</button>
+          </li>
+          <li class="animal" data-id="whitie" data-type="dog" data-loc="VILLAGE" data-search="whitie dog unknown elusive kapon dhppi village">
+            <img src="whitie.jpg" alt="Whitie the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>WHITIE</h3><p>Dog · Unknown Gender</p><p>Kapon: Yes</p><p>Rabies: No</p><p class="location">📍 VILLAGE</p></div>
+            <button class="fav-btn" type="button" data-id="whitie">♡</button>
+          </li>
+          <li class="animal" data-id="yapper" data-type="dog" data-loc="VILLAGE" data-search="yapper dog female friendly kapon dhppi rabies done pps village">
+            <img src="yapper.jpg" alt="Yapper the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>YAPPER</h3><p>Dog · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 PPS / VILLAGE</p></div>
+            <button class="fav-btn" type="button" data-id="yapper">♡</button>
+          </li>
+          <li class="animal" data-id="zorro" data-type="dog" data-loc="CED" data-search="zorro dog female elusive ced">
+            <img src="zorro.jpg" alt="Zorro the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>ZORRO</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 CED</p></div>
+            <button class="fav-btn" type="button" data-id="zorro">♡</button>
+          </li>
+          <li class="animal" data-id="ced-puppy" data-type="dog" data-loc="ANYWHERE" data-search="ced puppy dog female friendly anywhere">
+            <img src="ced-puppy.jpg" alt="CED Puppy the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>CED PUPPY</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="ced-puppy">♡</button>
+          </li>
+          <li class="animal" data-id="ceddie" data-type="dog" data-loc="ANYWHERE" data-search="ceddie dog male anywhere">
+            <img src="ceddie.jpg" alt="Ceddie the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>CEDDIE</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="ceddie">♡</button>
+          </li>
+          <li class="animal" data-id="robbie" data-type="dog" data-loc="ANYWHERE" data-search="robbie dog female anywhere">
+            <img src="robbie.jpg" alt="Robbie the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>ROBBIE</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="robbie">♡</button>
+          </li>
+          <li class="animal" data-id="sun" data-type="dog" data-loc="ANYWHERE" data-search="sun dog male rabies done anywhere">
+            <img src="sun.jpg" alt="Sun the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>SUN</h3><p>Dog · Male</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="sun">♡</button>
+          </li>
+          <li class="animal" data-id="moon" data-type="dog" data-loc="ANYWHERE" data-search="moon dog female rabies done anywhere">
+            <img src="moon.jpg" alt="Moon the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>MOON</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="moon">♡</button>
+          </li>
+          <li class="animal" data-id="skye" data-type="dog" data-loc="ANYWHERE" data-search="skye dog female dhppi rabies done anywhere">
+            <img src="skye.jpg" alt="Skye the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>SKYE</h3><p>Dog · Female</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="skye">♡</button>
+          </li>
+          <li class="animal" data-id="cloud" data-type="dog" data-loc="ANYWHERE" data-search="cloud dog unknown anywhere">
+            <img src="cloud.jpg" alt="Cloud the dog" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>CLOUD</h3><p>Dog · Unknown Gender</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="cloud">♡</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="species-group" id="catsGroup">
+        <div class="section-head">
+          <h2 class="section-title">🐱 Cats</h2>
+        </div>
+        <ul class="animal-grid" id="catsGrid">
+          <li class="animal" data-id="etsy" data-type="cat" data-loc="ANYWHERE" data-search="etsy cat female elusive anywhere">
+            <img src="etsy.jpg" alt="Etsy the cat" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>ETSY</h3><p>Cat · Female</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="etsy">♡</button>
+          </li>
+          <li class="animal" data-id="jazz" data-type="cat" data-loc="GATE 2" data-search="jazz cat male elusive kapon rabies done gate 2">
+            <img src="jazz.jpg" alt="Jazz the cat" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>JAZZ</h3><p>Cat · Male</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 GATE 2</p></div>
+            <button class="fav-btn" type="button" data-id="jazz">♡</button>
+          </li>
+          <li class="animal" data-id="koi" data-type="cat" data-loc="ANYWHERE" data-search="koi cat male friendly anywhere">
+            <img src="koi.jpg" alt="Koi the cat" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>KOI</h3><p>Cat · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="koi">♡</button>
+          </li>
+          <li class="animal" data-id="mama-cat" data-type="cat" data-loc="NCRDEC" data-search="mama cat female friendly dewormed rabies done ncrdec">
+            <img src="mama-cat.jpg" alt="Mama Cat" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>MAMA CAT</h3><p>Cat · Female</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 NCRDEC</p></div>
+            <button class="fav-btn" type="button" data-id="mama-cat">♡</button>
+          </li>
+          <li class="animal" data-id="miming" data-type="cat" data-loc="U MALL / UMALL" data-search="miming cat female friendly kapon rabies done u mall">
+            <img src="miming.jpg" alt="Miming the cat" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>MIMING</h3><p>Cat · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 U MALL</p></div>
+            <button class="fav-btn" type="button" data-id="miming">♡</button>
+          </li>
+          <li class="animal" data-id="mingkay" data-type="cat" data-loc="OTHER" data-search="mingkay cat female friendly rabies done role hall">
+            <img src="mingkay.jpg" alt="Mingkay the cat" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>MINGKAY</h3><p>Cat · Female</p><p>Kapon: No</p><p>Rabies: Yes</p><p class="location">📍 ROLE HALL</p></div>
+            <button class="fav-btn" type="button" data-id="mingkay">♡</button>
+          </li>
+          <li class="animal" data-id="olput" data-type="cat" data-loc="SALUYSOY" data-search="olput cat male friendly saluysoy saka">
+            <img src="olput.jpg" alt="Olput the cat" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>OLPUT</h3><p>Cat · Male</p><p>Kapon: No</p><p>Rabies: No</p><p class="location">📍 SALUYSOY / SAKA</p></div>
+            <button class="fav-btn" type="button" data-id="olput">♡</button>
+          </li>
+          <li class="animal" data-id="oreo" data-type="cat" data-loc="GATE 2" data-search="oreo cat female elusive kapon rabies done gate 2">
+            <img src="oreo.jpg" alt="Oreo the cat" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>OREO</h3><p>Cat · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 GATE 2</p></div>
+            <button class="fav-btn" type="button" data-id="oreo">♡</button>
+          </li>
+          <li class="animal" data-id="ponkan" data-type="cat" data-loc="NCRDEC" data-search="ponkan cat male friendly kapon dewormed rabies done ncrdec">
+            <img src="ponkan.jpg" alt="Ponkan the cat" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>PONKAN</h3><p>Cat · Male</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 NCRDEC</p></div>
+            <button class="fav-btn" type="button" data-id="ponkan">♡</button>
+          </li>
+          <li class="animal" data-id="renji" data-type="cat" data-loc="ANYWHERE" data-search="renji cat male friendly kapon rabies done anywhere">
+            <img src="renji.jpg" alt="Renji the cat" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>RENJI</h3><p>Cat · Male</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 ANYWHERE</p></div>
+            <button class="fav-btn" type="button" data-id="renji">♡</button>
+          </li>
+          <li class="animal" data-id="taho" data-type="cat" data-loc="OTHER" data-search="taho cat female friendly kapon rabies done agri eco park">
+            <img src="taho.jpg" alt="Taho the cat" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>TAHO</h3><p>Cat · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 AGRI ECO PARK</p></div>
+            <button class="fav-btn" type="button" data-id="taho">♡</button>
+          </li>
+          <li class="animal" data-id="yada" data-type="cat" data-loc="U MALL / UMALL" data-search="yada cat female friendly kapon rabies done u mall">
+            <img src="yada.jpg" alt="Yada the cat" loading="lazy" decoding="async">
+            <div class="animal-info"><h3>YADA</h3><p>Cat · Female</p><p>Kapon: Yes</p><p>Rabies: Yes</p><p class="location">📍 U MALL</p></div>
+            <button class="fav-btn" type="button" data-id="yada">♡</button>
+          </li>
+        </ul>
+      </div>
+
+      <p class="empty" id="empty">No animals match your search.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Quick Reference Table</h2>
+      <form class="table-search" id="tableSearchForm" role="search">
+        <input type="search" id="tableSearch" placeholder="Search the table: name, gender, location..." aria-label="Search the quick reference table">
+        <button class="btn" type="submit">🔍 Search</button>
+      </form>
+      <p class="count table-count" id="tableCount" role="status"></p>
+      <div class="table-wrap">
+        <table id="quickTable">
+          <caption hidden>Summary of campus animals</caption>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Gender</th>
+              <th>Temperament</th>
+              <th>Kapon</th>
+              <th>Deworming</th>
+              <th>DHPPI/FVRCP</th>
+              <th>Anti Rabies</th>
+              <th>Tambay Location</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>ADOBO</td><td>Dog</td><td>Female</td><td>Elusive</td><td>Kapon</td><td>Dewormed</td><td>DHPPI</td><td>Done</td><td>CED</td></tr>
+            <tr><td>ALEX</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>Done</td><td>STAR FARM</td></tr>
+            <tr><td>BRIX</td><td>Dog</td><td>Male</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>BROX</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>Dewormed</td><td>No</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>TINY</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>BADIDAY</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>Dewormed</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>BALBIE</td><td>Dog</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>No</td><td>No</td><td>Done</td><td>VILLAGE</td></tr>
+            <tr><td>BALBON</td><td>Dog</td><td>Female</td><td>Friendly</td><td>No</td><td>Dewormed</td><td>No</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>BATIK</td><td>Dog</td><td>Male</td><td>Friendly</td><td>No</td><td>Dewormed</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>BATMAN (CHICHI)</td><td>Dog</td><td>Male</td><td>Friendly</td><td>No</td><td>Dewormed</td><td>No</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>BLACKIE</td><td>Dog</td><td>Male</td><td>Friendly</td><td>Kapon</td><td>Dewormed</td><td>DHPPI</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>BONBON (GON)</td><td>Dog</td><td>Male</td><td>Elusive</td><td>No</td><td>Dewormed</td><td>DHPPI</td><td>Done</td><td>RESEARCH CENTER</td></tr>
+            <tr><td>BONCHON</td><td>Dog</td><td>Male</td><td>Friendly</td><td>Kapon</td><td>Dewormed</td><td>DHPPI</td><td>Done</td><td>ANYWHERE / VILLAGE</td></tr>
+            <tr><td>BROWNIE ITSO</td><td>Dog</td><td>Male</td><td>Friendly</td><td>No</td><td>Dewormed</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>BROWNIE VILLAGE</td><td>Dog</td><td>Female</td><td>Elusive</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>Done</td><td>VILLAGE</td></tr>
+            <tr><td>BOBBIE</td><td>Dog</td><td>Female</td><td>Friendly</td><td>No</td><td>Dewormed</td><td>No</td><td>No</td><td>CED</td></tr>
+            <tr><td>ALEX</td><td>Dog</td><td>Female</td><td>Friendly</td><td>No</td><td>Dewormed</td><td>No</td><td>No</td><td>CED</td></tr>
+            <tr><td>GABBIE</td><td>Dog</td><td>Female</td><td>Friendly</td><td>No</td><td>Dewormed</td><td>No</td><td>No</td><td>CED</td></tr>
+            <tr><td>CELINE</td><td>Dog</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>Dewormed</td><td>No</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>CHIN-CHIN</td><td>Dog</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>Done</td><td>CED</td></tr>
+            <tr><td>CHOCNUT</td><td>Dog</td><td>Unknown</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ADMIN</td></tr>
+            <tr><td>CHOCO</td><td>Dog</td><td>Female</td><td>Elusive</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>Done</td><td>UMALL</td></tr>
+            <tr><td>CHUCHAY</td><td>Dog</td><td>Unknown</td><td>Friendly</td><td>No</td><td>No</td><td>DHPPI</td><td>No</td><td>NCRDEC</td></tr>
+            <tr><td>CONNIE</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>CREAM</td><td>Dog</td><td>Male</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>DIONE</td><td>Dog</td><td>Male</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>DOTTIE</td><td>Dog</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>Done</td><td>VILLAGE</td></tr>
+            <tr><td>ETSY</td><td>Cat</td><td>Female</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>HAPPY</td><td>Dog</td><td>Male</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>SALUYSOY</td></tr>
+            <tr><td>JAZZ</td><td>Cat</td><td>Male</td><td>Elusive</td><td>Kapon</td><td>No</td><td>No</td><td>Done</td><td>GATE 2</td></tr>
+            <tr><td>JUMONG</td><td>Dog</td><td>Unknown</td><td>Unknown</td><td>No</td><td>No</td><td>No</td><td>No</td><td>STAR FARM</td></tr>
+            <tr><td>KANO</td><td>Dog</td><td>Male</td><td>Friendly</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>Done</td><td>CAS</td></tr>
+            <tr><td>KIBA</td><td>Dog</td><td>Male</td><td>Friendly</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>Done</td><td>SALUYSOY</td></tr>
+            <tr><td>KILING</td><td>Dog</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>Dewormed</td><td>DHPPI</td><td>Done</td><td>GATE 1</td></tr>
+            <tr><td>KOI</td><td>Cat</td><td>Male</td><td>Friendly</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>KREMSTICK</td><td>Dog</td><td>Female</td><td>Elusive</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>Done</td><td>GATE 1</td></tr>
+            <tr><td>KULIT</td><td>Dog</td><td>Unknown</td><td>Friendly</td><td>No</td><td>No</td><td>DHPPI</td><td>Done</td><td>VILLAGE</td></tr>
+            <tr><td>LABANG</td><td>Dog</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>Dewormed</td><td>DHPPI</td><td>Done</td><td>NCRDEC</td></tr>
+            <tr><td>MAGNA</td><td>Dog</td><td>Male</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>INFIRMARY</td></tr>
+            <tr><td>MAMA CAT</td><td>Cat</td><td>Female</td><td>Friendly</td><td>No</td><td>Dewormed</td><td>No</td><td>Done</td><td>NCRDEC</td></tr>
+            <tr><td>MIMING</td><td>Cat</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>No</td><td>No</td><td>Done</td><td>U MALL</td></tr>
+            <tr><td>MINGKAY</td><td>Cat</td><td>Female</td><td>Friendly</td><td>No</td><td>No</td><td>No</td><td>Done</td><td>ROLE HALL</td></tr>
+            <tr><td>MONMON(T-BONE)</td><td>Dog</td><td>Male</td><td>Friendly</td><td>Kapon</td><td>Dewormed</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>NICK</td><td>Dog</td><td>Male</td><td>Friendly</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>NO NAME YET (CED)</td><td>Dog</td><td>Unknown</td><td>Unknown</td><td>No</td><td>Dewormed</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>OLPUT</td><td>Cat</td><td>Male</td><td>Friendly</td><td>No</td><td>No</td><td>No</td><td>No</td><td>SALUYSOY/SAKA</td></tr>
+            <tr><td>OREO</td><td>Cat</td><td>Female</td><td>Elusive</td><td>Kapon</td><td>No</td><td>No</td><td>Done</td><td>GATE 2</td></tr>
+            <tr><td>OTAP</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>Dewormed</td><td>No</td><td>No</td><td>SALUYSOY</td></tr>
+            <tr><td>PANUTSA</td><td>Dog</td><td>Male</td><td>Friendly</td><td>Kapon</td><td>Dewormed</td><td>DHPPI</td><td>Done</td><td>CON</td></tr>
+            <tr><td>PARPAR (LUFFY)</td><td>Dog</td><td>Male</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>GATE 1/SAKA</td></tr>
+            <tr><td>PIWI</td><td>Dog</td><td>Male</td><td>Elusive</td><td>Kapon</td><td>Dewormed</td><td>DHPPI</td><td>Done</td><td>CED</td></tr>
+            <tr><td>PONKAN</td><td>Cat</td><td>Male</td><td>Friendly</td><td>Kapon</td><td>Dewormed</td><td>No</td><td>Done</td><td>NCRDEC</td></tr>
+            <tr><td>JUNIOR</td><td>Dog</td><td>Unknown</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>CED</td></tr>
+            <tr><td>TIGER</td><td>Dog</td><td>Unknown</td><td>Friendly</td><td>Kapon</td><td>Dewormed</td><td>No</td><td>Done</td><td>NCRDEC</td></tr>
+            <tr><td>PANDA</td><td>Dog</td><td>Unknown</td><td>Unknown</td><td>No</td><td>Dewormed</td><td>No</td><td>Done</td><td>NCRDEC</td></tr>
+            <tr><td>RAPRAP</td><td>Dog</td><td>Male</td><td>Friendly</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>REESE</td><td>Dog</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>Dewormed</td><td>DHPPI</td><td>Done</td><td>GATE 1</td></tr>
+            <tr><td>RENJI</td><td>Cat</td><td>Male</td><td>Friendly</td><td>Kapon</td><td>No</td><td>No</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>RICE</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>Dewormed</td><td>No</td><td>No</td><td>CED</td></tr>
+            <tr><td>RICKY</td><td>Dog</td><td>Male</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>Done</td><td>CVMBS</td></tr>
+            <tr><td>RORO</td><td>Dog</td><td>Male</td><td>Friendly</td><td>No</td><td>No</td><td>No</td><td>No</td><td>GATE 1</td></tr>
+            <tr><td>SAMMY</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>CEIT</td></tr>
+            <tr><td>SHY</td><td>Dog</td><td>Female</td><td>Elusive</td><td>Kapon</td><td>No</td><td>No</td><td>Done</td><td>CED/PPS</td></tr>
+            <tr><td>SIOPAO</td><td>Dog</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>SISI</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>CAS</td></tr>
+            <tr><td>SNOOP</td><td>Dog</td><td>Male</td><td>Elusive</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>No</td><td>NCRDEC</td></tr>
+            <tr><td>TAHO</td><td>Cat</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>No</td><td>No</td><td>Done</td><td>AGRI ECO PARK</td></tr>
+            <tr><td>TIGER (CED)</td><td>Dog</td><td>Male</td><td>Elusive</td><td>No</td><td>Dewormed</td><td>No</td><td>Done</td><td>CED</td></tr>
+            <tr><td>TIGER (NCRDEC)</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>Dewormed</td><td>No</td><td>No</td><td>NCRDEC</td></tr>
+            <tr><td>TIGER VILLAGE</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>VILLAGE</td></tr>
+            <tr><td>TISOY</td><td>Dog</td><td>Male</td><td>Friendly</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>TORA</td><td>Dog</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>Dewormed</td><td>No</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>TOWA</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>No</td><td>DHPPI</td><td>Done</td><td>CAFENR</td></tr>
+            <tr><td>EMMAN</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>NAMI</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>Dewormed</td><td>No</td><td>No</td><td>CVMBS</td></tr>
+            <tr><td>PUPPY</td><td>Dog</td><td>Unknown</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>MAPA</td><td>Dog</td><td>Male</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>CVMBS</td></tr>
+            <tr><td>TAGPI</td><td>Dog</td><td>Unknown</td><td>Unknown</td><td>No</td><td>No</td><td>No</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>UNO</td><td>Dog</td><td>Male</td><td>Elusive</td><td>No</td><td>Dewormed</td><td>No</td><td>Done</td><td>NCRDEC</td></tr>
+            <tr><td>WARDOG</td><td>Dog</td><td>Male</td><td>Friendly</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>WHITIE</td><td>Dog</td><td>Unknown</td><td>Elusive</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>No</td><td>VILLAGE</td></tr>
+            <tr><td>YADA</td><td>Cat</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>No</td><td>No</td><td>Done</td><td>U MALL</td></tr>
+            <tr><td>YAPPER</td><td>Dog</td><td>Female</td><td>Friendly</td><td>Kapon</td><td>No</td><td>DHPPI</td><td>Done</td><td>PPS/VILLAGE</td></tr>
+            <tr><td>ZORRO</td><td>Dog</td><td>Female</td><td>Elusive</td><td>No</td><td>No</td><td>No</td><td>No</td><td>CED</td></tr>
+            <tr><td>CED PUPPY</td><td>Dog</td><td>Female</td><td>Friendly</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>CEDDIE</td><td>Dog</td><td>Male</td><td>Unknown</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>ROBBIE</td><td>Dog</td><td>Female</td><td>Unknown</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+            <tr><td>SUN</td><td>Dog</td><td>Male</td><td>Unknown</td><td>No</td><td>No</td><td>No</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>MOON</td><td>Dog</td><td>Female</td><td>Unknown</td><td>No</td><td>No</td><td>No</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>SKYE</td><td>Dog</td><td>Female</td><td>Unknown</td><td>No</td><td>No</td><td>DHPPI</td><td>Done</td><td>ANYWHERE</td></tr>
+            <tr><td>CLOUD</td><td>Dog</td><td>Unknown</td><td>Unknown</td><td>No</td><td>No</td><td>No</td><td>No</td><td>ANYWHERE</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="empty" id="tableEmpty">No animals match your search.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col footer-brand">
+        <a class="brand" href="index.html">
+          <img src="iskolar_logo.png" alt="Is-COLLAR logo">
+          <span>Is-COLLAR<small>CvSU Animal Gallery</small></span>
+        </a>
+        <p class="footer-copy">Cavite State University, Indang, Cavite</p>
+      </div>
+
+      <div class="footer-col footer-tagline">
+        <p><em>Being an Iskolar isn't just about having a brilliant mind, but also a caring heart.</em></p>
+      </div>
+
+      <nav class="footer-col footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="directory.html">Directory</a>
+        <a href="emergency.html">Emergency</a>
+        <a href="organizations.html">Organizations</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

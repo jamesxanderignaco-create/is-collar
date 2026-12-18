@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Is-COLLAR is a student-driven Cavite State University (CvSU) project that celebrates and protects campus animals.">
+  <link rel="icon" type="image/png" href="iskolar_logo.png">
+  <title>Is-COLLAR | CvSU Animal Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="iskolar_logo.png" alt="Is-COLLAR logo">
+      <span>Is-COLLAR<small>CvSU Animal Gallery</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a class="active" href="index.html" aria-current="page">Home</a>
+      <a href="directory.html">Directory</a>
+      <a href="emergency.html">Emergency</a>
+      <a href="organizations.html">Organizations</a>
+    </nav>
+    <button class="theme-btn" id="themeToggle" type="button">🌙 Dark</button>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-slides">
+        <img src="iskolar.png" alt="Is-COLLAR banner photo 1" class="active">
+        <img src="iskolar1.png" alt="Is-COLLAR banner photo 2">
+        <img src="iskolar2.png" alt="Is-COLLAR banner photo 3">
+      </div>
+
+      <div class="hero-content">
+        <div class="eyebrow">CAVITE STATE UNIVERSITY</div>
+        <h1>Mula sa Kabsuhenyo,<br>Para sa Kabsuhenyo!♡</h1>
+        <p>A student-driven initiative that brings together compassion, responsibility, and community action to promote the welfare of furry companions within Cavite State University.</p>
+        <a class="btn" href="emergency.html">Report an Emergency →</a>
+      </div>
+
+      <button type="button" class="hero-arrow hero-prev" aria-label="Previous photo">&#10094;</button>
+      <button type="button" class="hero-arrow hero-next" aria-label="Next photo">&#10095;</button>
+
+      <div class="hero-dots" aria-label="Hero banner slides">
+        <button type="button" class="dot active" aria-label="Slide 1"></button>
+        <button type="button" class="dot" aria-label="Slide 2"></button>
+        <button type="button" class="dot" aria-label="Slide 3"></button>
+      </div>
+    </div>
+
+    <section class="featured">
+      <div class="section-head">
+        <h2>🐾 MEET OUR IS-COLLARS! 🐾</h2>
+      </div>
+      <ul class="animal-grid" id="featuredGrid">
+        <li class="animal" data-id="adobo" data-type="dog" data-loc="CED">
+          <img src="adobo.jpg" alt="Adobo the dog">
+          <div class="animal-info">
+            <h3>ADOBO</h3>
+            <p>Dog · Female</p>
+            <p>Kapon: Yes</p>
+            <p>Rabies: Yes</p>
+            <p class="location">📍 CED</p>
+          </div>
+          <button class="fav-btn" type="button" data-id="adobo">♡</button>
+        </li>
+        <li class="animal" data-id="alex-star-farm" data-type="dog" data-loc="STAR FARM">
+          <img src="alex-star-farm.jpg" alt="Alex the dog">
+          <div class="animal-info">
+            <h3>ALEX</h3>
+            <p>Dog · Female</p>
+            <p>Kapon: No</p>
+            <p>Rabies: Yes</p>
+            <p class="location">📍 STAR FARM</p>
+          </div>
+          <button class="fav-btn" type="button" data-id="alex-star-farm">♡</button>
+        </li>
+        <li class="animal" data-id="brix" data-type="dog" data-loc="ANYWHERE">
+          <img src="brix.jpg" alt="Brix the dog">
+          <div class="animal-info">
+            <h3>BRIX</h3>
+            <p>Dog · Male</p>
+            <p>Kapon: No</p>
+            <p>Rabies: No</p>
+            <p class="location">📍 ANYWHERE</p>
+          </div>
+          <button class="fav-btn" type="button" data-id="brix">♡</button>
+        </li>
+        <li class="animal" data-id="brox" data-type="dog" data-loc="ANYWHERE">
+          <img src="brox.jpg" alt="Brox the dog">
+          <div class="animal-info">
+            <h3>BROX</h3>
+            <p>Dog · Female</p>
+            <p>Kapon: No</p>
+            <p>Rabies: Yes</p>
+            <p class="location">📍 ANYWHERE</p>
+          </div>
+          <button class="fav-btn" type="button" data-id="brox">♡</button>
+        </li>
+      </ul>
+      <div class="section-cta">
+        <a class="btn btn-light" href="directory.html">View All Animals →</a>
+      </div>
+    </section>
+
+    <div class="promo">
+      <div>
+        <h2>Be a Paw-some Iskolar!</h2>
+        <p>Being an Iskolar means having a heart for more than just academics! Join us in making a difference through volunteering, responsible animal care, and simple acts of kindness for our furry friends.</p>
+        <a class="btn btn-light" href="organizations.html">Learn How →</a>
+      </div>
+    </div>
+
+    <section class="info-grid home-panels">
+      <article class="panel">
+        <h3>📣 Iskolar's Paw-sition</h3>
+        <p>Discover our advocacy for responsible pet ownership, animal welfare, and a more compassionate campus community.</p>
+        <a class="btn btn-light" href="organizations.html">Support Our Cause →</a>
+      </article>
+      <article class="panel">
+        <h3>☎ Collar for Help!</h3>
+        <p>Every paw deserves a helping hand! Found an injured, lost, or distressed campus animal? Here's where you can report concerns and find the right people to contact.</p>
+        <a class="btn btn-light" href="emergency.html">Go to Emergency →</a>
+      </article>
+      <article class="panel">
+        <h3>🤝 Paw-tner Up!</h3>
+        <p>Meet the organizations and individuals who share our mission of creating a safer and more compassionate environment for our furry campus companions.</p>
+        <a class="btn btn-light" href="organizations.html">See Organizations →</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col footer-brand">
+        <a class="brand" href="index.html">
+          <img src="iskolar_logo.png" alt="Is-COLLAR logo">
+          <span>Is-COLLAR<small>CvSU Animal Gallery</small></span>
+        </a>
+        <p class="footer-copy">Cavite State University, Indang, Cavite</p>
+      </div>
+
+      <div class="footer-col footer-tagline">
+        <p><em>Being an Iskolar isn't just about having a brilliant mind, but also a caring heart.</em></p>
+      </div>
+
+      <nav class="footer-col footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="directory.html">Directory</a>
+        <a href="emergency.html">Emergency</a>
+        <a href="organizations.html">Organizations</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
